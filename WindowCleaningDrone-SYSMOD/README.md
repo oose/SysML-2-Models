@@ -36,8 +36,8 @@ The model grows step by step. Each session adds one or two SYSMOD steps.
 |---|---|---|
 | 1 Problem Statement | Why does this system need to exist? | ✅ done |
 | 2 System Idea (Base Architecture) | What is the rough idea, and what are its main building blocks? | ✅ done |
-| 3 Stakeholder Analysis | Who cares about this system, and how much? | ⏭️ next session |
-| 3b Stakeholder Needs | What does each of them need, in their own words? | planned |
+| 3 Stakeholder Analysis | Who cares about this system, and how much? | ✅ done |
+| 3b Stakeholder Needs | What does each of them need, in their own words? | ⏭️ next session |
 | 4 Requirements | What must the system do and be? | planned |
 | 5 System Context | What does the system touch at its boundary? | planned |
 | 6 Use Cases | What do people use it for? | planned |

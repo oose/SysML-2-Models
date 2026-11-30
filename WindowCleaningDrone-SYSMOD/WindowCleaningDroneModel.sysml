@@ -139,7 +139,82 @@ package WindowCleaningDroneModel {
                     }
                 }
             }
-            
+
+        }
+        package 'WCD-Stakeholders' {
+            doc
+            /* Step 3 (Stakeholder Analysis), as agreed in the workshop. priority = risk * effort
+             * is the SYSMOD elicitation priority: risk is the harm if a stakeholder is ignored,
+             * effort the work needed to elicit their needs. It is not raw importance. */
+            part buildingOwner : Stakeholder {
+                doc
+                /* Pays for façade cleaning and decides whether the drone replaces rope access
+                 * or the gondola. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::medium;
+                attribute :>> category = StakeholderCategoryKind::requirementOwner;
+            }
+            part facilityManager : Stakeholder {
+                doc
+                /* Schedules the cleaning, grants roof access and deals with complaints from
+                 * tenants. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::low;
+                attribute :>> category = StakeholderCategoryKind::user;
+            }
+            part cleaningServiceCompany : Stakeholder {
+                doc
+                /* Buys and operates the drones and carries the liability for every job. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::medium;
+                attribute :>> category = StakeholderCategoryKind::requirementOwner;
+            }
+            part droneOperator : Stakeholder {
+                doc
+                /* Plans, starts, supervises and stops a cleaning job from the operator
+                 * console. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::medium;
+                attribute :>> category = StakeholderCategoryKind::user;
+            }
+            part buildingOccupants : Stakeholder {
+                doc
+                /* Work behind the glass while the drone cleans it, and notice noise, water
+                 * and a drone at the window. */
+                attribute :>> risk = LevelKind::medium;
+                attribute :>> effort = LevelKind::medium;
+                attribute :>> category = StakeholderCategoryKind::other;
+            }
+            part publicBelow : Stakeholder {
+                doc
+                /* Pedestrians and traffic beneath the façade who could be hit by falling
+                 * parts or runoff. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::high;
+                attribute :>> category = StakeholderCategoryKind::other;
+            }
+            part aviationAuthority : Stakeholder {
+                doc
+                /* Approves flying a drone in urban airspace close to a building. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::high;
+                attribute :>> category = StakeholderCategoryKind::requirementOwner;
+            }
+            part occupationalSafetyBody : Stakeholder {
+                doc
+                /* Sets the rules for work at height and checks that nobody is put at risk. */
+                attribute :>> risk = LevelKind::high;
+                attribute :>> effort = LevelKind::medium;
+                attribute :>> category = StakeholderCategoryKind::expert;
+            }
+            part dataProtectionOfficer : Stakeholder {
+                doc
+                /* Makes sure the drone's cameras, which look into offices, respect
+                 * occupants' privacy. */
+                attribute :>> risk = LevelKind::medium;
+                attribute :>> effort = LevelKind::high;
+                attribute :>> category = StakeholderCategoryKind::expert;
+            }
         }
     }
 }
